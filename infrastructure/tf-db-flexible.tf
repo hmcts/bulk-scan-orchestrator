@@ -9,7 +9,7 @@ module "postgresql" {
     azurerm.postgres_network = azurerm.postgres_network
   }
 
-  source               = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=DTSPO-30107-additional-postgres-admins"
+  source               = "git@github.com:hmcts/terraform-module-postgresql-flexible?ref=master"
   name                 = local.db_host_name
   product              = var.product
   component            = var.component
@@ -31,4 +31,5 @@ module "postgresql" {
   enable_schema_ownership        = true
   force_schema_ownership_trigger = "true"
   force_user_permissions_trigger = "1"
+  service_criticality            = var.env == "prod" ? var.service_criticality : 1
 }
