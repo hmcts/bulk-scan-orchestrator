@@ -1,1 +1,1 @@
-service_criticality = 4
+service_criticality = 5
