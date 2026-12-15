@@ -36,3 +36,9 @@ variable "common_tags" {
 }
 
 variable "aks_subscription_id" {}
+
+variable "service_criticality" {
+  description = "Production service criticality rating from 1 to 5."
+  type        = number
+  default     = 1
+}
